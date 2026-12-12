@@ -1,190 +1,228 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Platoverse — Local-first scholarly instruments</title>
-  <meta name="description" content="Platoverse builds calm, local-first scholarly tools, including Platonic Search for Zotero.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Platoverse — Instruments for scholarly reading and research</title>
+  <meta name="description" content="Platoverse makes research software that runs on your own computer. Its first project is Platonic Search, a search plugin for Zotero.">
+  <link rel="canonical" href="https://platoverse.github.io/">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0E14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Platoverse">
+  <meta property="og:title" content="Platoverse">
+  <meta property="og:description" content="Instruments for scholarly reading and research that run on your own computer.">
+  <meta property="og:url" content="https://platoverse.github.io/">
+  <meta property="og:image" content="https://platoverse.github.io/icon-512.png">
+  <meta property="og:image:alt" content="The Platoverse mark: a pair of brass wing dividers.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 24x24 16x16">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <style>
     :root {
-      --bg: #F6F4EF;
-      --surface: #FCFBF8;
-      --ink: #1A1917;
-      --muted: #5A554C;
-      --subtle: #787166;
-      --rule: #DAD4C8;
-      --brass: #9F7C2E;
-      --brass-ink: #80611C;
+      color-scheme: light dark;
+      --bg:      light-dark(#F6F4EF, #0B0E14);
+      --surface: light-dark(#FCFBF8, #111620);
+      --ink:     light-dark(#1A1917, #F2EFE9);
+      --muted:   light-dark(#5A554C, #B6AFA3);
+      --subtle:  light-dark(#6E675C, #8C857A);
+      --rule:    light-dark(#DAD4C8, #232A36);
+      --brass:   light-dark(#9F7C2E, #CFA94B);
+      --link:    light-dark(#80611C, #E2C06C);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0B0E14;
-        --surface: #111620;
-        --ink: #F2EFE9;
-        --muted: #B6AFA3;
-        --subtle: #8C857A;
-        --rule: #232A36;
-        --brass: #CFA94B;
-        --brass-ink: #E2C06C;
-      }
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
       background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      max-inline-size: 38rem;
+      margin: 0 auto;
+      padding: 4rem 1.75rem 5rem;
+      color: var(--muted);
+      font: 1.0625rem/1.6 var(--sans);
       -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 64px 28px 80px;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 36px;
-    }
-    .emblem {
-      width: 76px;
-      height: 76px;
-      border-radius: 16px;
-      border: 1px solid var(--rule);
-      flex-shrink: 0;
-      display: block;
-    }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
+    h1, h2, dt {
+      color: var(--ink);
+      font-family: var(--serif);
       font-weight: 400;
-      font-size: 2rem;
-      letter-spacing: -0.01em;
-      margin: 0 0 4px;
-      line-height: 1.2;
     }
-    .tagline {
+    h1, h2, .tagline { text-wrap: balance; }
+    p, dd { text-wrap: pretty; }
+    h1 {
       margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-    hr {
-      border: 0;
-      border-top: 1px solid var(--rule);
-      margin: 0 0 36px;
-      position: relative;
-    }
-    hr::before {
-      content: "";
-      display: block;
-      width: 88px;
-      height: 2px;
-      background: var(--brass);
-      margin-top: -1px;
+      font-size: 2rem;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
     h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: 1.25rem;
-      margin: 32px 0 10px;
+      margin: 0 0 0.5rem;
+      font-size: 1.3125rem;
+      line-height: 1.3;
     }
-    p {
-      margin: 0 0 16px;
-      color: var(--muted);
+    p { margin: 0 0 1rem; }
+    a {
+      color: var(--link);
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
     }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .masthead {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-block-end: 2.25rem;
+      padding-block-end: 2rem;
+      border-block-end: 1px solid var(--rule);
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: -1px;
+      inline-size: 5.5rem;
+      border-block-start: 2px solid var(--brass);
+    }
+    .emblem {
+      display: block;
+      flex: none;
+      inline-size: 4.75rem;
+      block-size: 4.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+    }
+    .tagline { margin: 0.25rem 0 0; }
+
+    .lede {
+      margin-block-end: 2.25rem;
+      color: var(--ink);
+      font-size: 1.1875rem;
+      line-height: 1.55;
+    }
+
     .card {
+      margin-block-end: 2.5rem;
+      padding: 1.5rem 1.625rem;
       background: var(--surface);
       border: 1px solid var(--rule);
-      border-radius: 10px;
-      padding: 22px 24px;
-      margin: 24px 0;
+      border-radius: 0.625rem;
     }
-    .card h2 { margin-top: 0; }
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 16px;
-      font-size: 0.95rem;
+      gap: 0.25rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
-    a {
-      color: var(--brass-ink);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
+    .links a {
+      display: inline-block;
+      padding-block: 0.25rem;
     }
-    a:hover, a:focus-visible {
-      border-bottom-color: currentColor;
+
+    dl { margin: 1rem 0 0; }
+    dt { margin-block-start: 1rem; }
+    dt:first-child { margin-block-start: 0; }
+    dd { margin: 0.125rem 0 0; }
+    @media (min-width: 36rem) {
+      dl {
+        display: grid;
+        grid-template-columns: 9.5rem 1fr;
+        gap: 1rem 1.5rem;
+        align-items: baseline;
+      }
+      dt, dd { margin: 0; }
     }
+
     footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--rule);
-      font-size: 0.85rem;
+      margin-block-start: 3.5rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--rule);
       color: var(--subtle);
+      font-size: 0.875rem;
     }
-    @media (forced-colors: active) {
-      .emblem, .card { border: 1px solid CanvasText; }
-    }
+    .colophon { margin: 0.75rem 0 0; }
   </style>
 </head>
 <body>
+  <header class="masthead">
+    <picture>
+      <source srcset="/brand/platoverse-mark-display-tile.svg" media="(prefers-color-scheme: dark)">
+      <img class="emblem" src="/brand/platoverse-mark-editorial-light-tile.svg" alt="" width="76" height="76">
+    </picture>
+    <div>
+      <h1>Platoverse</h1>
+      <p class="tagline">Instruments for scholarly reading and research.</p>
+    </div>
+  </header>
+
   <main>
-    <header>
-      <picture>
-        <source srcset="/brand/platoverse-mark-display-tile.svg" media="(prefers-color-scheme: dark)">
-        <img class="emblem" src="/brand/platoverse-mark-editorial-light-tile.svg" alt="Platoverse Wing Dividers emblem" width="76" height="76">
-      </picture>
-      <div>
-        <h1>Platoverse</h1>
-        <p class="tagline">Calm, local-first instruments for scholarly reading and research.</p>
-      </div>
-    </header>
-
-    <hr>
-
-    <p>
-      Platoverse develops quiet, offline-capable software for scholars who want their libraries,
-      reading histories, and research notes to remain on their own machines.
+    <p class="lede">
+      A research library is a private thing. Platoverse builds for it accordingly:
+      the software comes to the library, and the library stays where it is.
     </p>
 
-    <section class="card">
-      <h2>Platonic Search</h2>
+    <article class="card" aria-labelledby="platonic-search">
+      <h2 id="platonic-search">Platonic Search</h2>
       <p>
-        Local semantic and keyword search, cross-lingual passage retrieval, and local journal feed
-        ranking built natively for Zotero 10, paired with a standalone local CLI and MCP server.
-        Once models are downloaded, search and indexing run entirely on your computer with zero cloud upload.
+        Platonic Search adds search by concept to Zotero. It finds the words you type, and the
+        passages that say the same thing in other words, across the metadata and full text of
+        your library. The same search is available from a command line and to AI assistants.
       </p>
-      <div class="links">
-        <a href="https://github.com/Platoverse/Platonic-Search">GitHub Repository</a>
-        <a href="https://huggingface.co/Platoverse">Hugging Face Models</a>
-      </div>
-    </section>
+      <ul class="links" role="list">
+        <li><a href="https://github.com/Platoverse/Platonic-Search">Repository on GitHub</a></li>
+        <li><a href="https://huggingface.co/Platoverse">Models on Hugging Face</a></li>
+      </ul>
+    </article>
 
-    <section>
-      <h2>Principles</h2>
-      <p>
-        Local execution by default, plain scholar-first language, explicit disclosure of any
-        user-triggered network download, and respect for native host interfaces and accessibility.
-      </p>
+    <section aria-labelledby="what-lives-where">
+      <h2 id="what-lives-where">What lives where</h2>
+      <dl>
+        <dt>Zotero</dt>
+        <dd>Holds your library. Platonic Search reads it through Zotero’s own interfaces.</dd>
+        <dt>Platonic Search</dt>
+        <dd>
+          Keeps its index beside the library, on the same computer, in a separate encrypted
+          file. Nothing is uploaded, and no telemetry is sent.
+        </dd>
+        <dt>Hugging Face</dt>
+        <dd>
+          Supplies the model files. Platonic Search downloads them once, at a pinned revision,
+          and checks them against a SHA-256 fingerprint before use. A setting turns the
+          download off.
+        </dd>
+      </dl>
     </section>
-
-    <footer>
-      <p>
-        Platoverse &middot;
-        <a href="https://github.com/Platoverse">GitHub</a> &middot;
-        <a href="https://huggingface.co/Platoverse">Hugging Face</a>
-      </p>
-      <p>
-        The Platoverse geometric Wing Dividers vector mark is an original vector drawing inspired by
-        eighteenth-century mathematical brass dividers in the Smithsonian National Museum of American History (record nmah_904335).
-      </p>
-    </footer>
   </main>
+
+  <footer>
+    <ul class="links" role="list">
+      <li><a href="https://github.com/Platoverse">GitHub</a></li>
+      <li><a href="https://huggingface.co/Platoverse">Hugging Face</a></li>
+    </ul>
+    <p class="colophon">
+      The mark is an original drawing based on a pair of brass and steel
+      <a href="https://americanhistory.si.edu/collections/object/nmah_904335">wing dividers</a>,
+      made in Osnabrück, probably in the eighteenth century, and now in the Smithsonian’s
+      National Museum of American History (MA.322756).
+    </p>
+  </footer>
 </body>
 </html>

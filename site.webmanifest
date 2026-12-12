@@ -2,7 +2,7 @@
   "name": "Platoverse",
   "short_name": "Platoverse",
   "start_url": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#090B10",
   "theme_color": "#090B10",
   "icons": [
