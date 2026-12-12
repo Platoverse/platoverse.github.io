@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="60%" r="65%">
+      <stop offset="0%" stop-color="#14233C"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="url(#g)"/>
+  <g transform="translate(4.5, 4.5) scale(1.15)">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.994 19L4.992 14.505L7.426 7.525L9.066 3.674A1.5 1.5 0 1 1 10.932 3.675L12.368 7.061A4.457 4.457 0 0 0 14.124 1L15.507 1A5.707 5.707 0 0 1 12.824 8.235L15.008 14.505L16.006 19L13.88 14.915L11.524 8.711A5.707 5.707 0 0 1 8.516 8.6L6.12 14.915L3.994 19ZM10.041 3.999L11.12 7.52A4.457 4.457 0 0 1 8.92 7.417L9.961 3.999A1.5 1.5 0 0 0 10.041 3.999Z" fill="#E0BE66"/>
+  </g>
+</svg>

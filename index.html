@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platoverse — Local-first scholarly instruments</title>
+  <meta name="description" content="Platoverse builds calm, local-first scholarly tools, including Platonic Search for Zotero.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 24x24 16x16">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FCFBF8;
+      --ink: #1A1917;
+      --muted: #5A554C;
+      --subtle: #787166;
+      --rule: #DAD4C8;
+      --brass: #9F7C2E;
+      --brass-ink: #80611C;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B0E14;
+        --surface: #111620;
+        --ink: #F2EFE9;
+        --muted: #B6AFA3;
+        --subtle: #8C857A;
+        --rule: #232A36;
+        --brass: #CFA94B;
+        --brass-ink: #E2C06C;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 28px 80px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .emblem {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      flex-shrink: 0;
+      display: block;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 0 0 36px;
+      position: relative;
+    }
+    hr::before {
+      content: "";
+      display: block;
+      width: 88px;
+      height: 2px;
+      background: var(--brass);
+      margin-top: -1px;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      margin: 32px 0 10px;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 24px 0;
+    }
+    .card h2 { margin-top: 0; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+    a {
+      color: var(--brass-ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    a:hover, a:focus-visible {
+      border-bottom-color: currentColor;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.85rem;
+      color: var(--subtle);
+    }
+    @media (forced-colors: active) {
+      .emblem, .card { border: 1px solid CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <picture>
+        <source srcset="/brand/platoverse-mark-display-tile.svg" media="(prefers-color-scheme: dark)">
+        <img class="emblem" src="/brand/platoverse-mark-editorial-light-tile.svg" alt="Platoverse Wing Dividers emblem" width="76" height="76">
+      </picture>
+      <div>
+        <h1>Platoverse</h1>
+        <p class="tagline">Calm, local-first instruments for scholarly reading and research.</p>
+      </div>
+    </header>
+
+    <hr>
+
+    <p>
+      Platoverse develops quiet, offline-capable software for scholars who want their libraries,
+      reading histories, and research notes to remain on their own machines.
+    </p>
+
+    <section class="card">
+      <h2>Platonic Search</h2>
+      <p>
+        Local semantic and keyword search, cross-lingual passage retrieval, and local journal feed
+        ranking built natively for Zotero 10, paired with a standalone local CLI and MCP server.
+        Once models are downloaded, search and indexing run entirely on your computer with zero cloud upload.
+      </p>
+      <div class="links">
+        <a href="https://github.com/Platoverse/Platonic-Search">GitHub Repository</a>
+        <a href="https://huggingface.co/Platoverse">Hugging Face Models</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Principles</h2>
+      <p>
+        Local execution by default, plain scholar-first language, explicit disclosure of any
+        user-triggered network download, and respect for native host interfaces and accessibility.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        Platoverse &middot;
+        <a href="https://github.com/Platoverse">GitHub</a> &middot;
+        <a href="https://huggingface.co/Platoverse">Hugging Face</a>
+      </p>
+      <p>
+        The Platoverse geometric Wing Dividers vector mark is an original vector drawing inspired by
+        eighteenth-century mathematical brass dividers in the Smithsonian National Museum of American History (record nmah_904335).
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
