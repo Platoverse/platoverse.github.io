@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Platoverse — Instruments for offline reading, writing, and research</title>
-  <meta name="description" content="Instruments for offline reading, writing, and research. Local-first semantic and keyword search for Zotero, with a CLI and MCP server.">
+  <meta name="description" content="Offline semantic and keyword search for Zotero library, with an added command line and an MCP server. Platonic Search covers full text and metadata.">
   <link rel="canonical" href="https://platoverse.github.io/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EF">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Platoverse">
   <meta property="og:title" content="Platoverse">
-  <meta property="og:description" content="Instruments for offline reading, writing, and research.">
+  <meta property="og:description" content="Semantic and keyword search for Zotero, offline, with an added CLI &amp; MCP server.">
   <meta property="og:url" content="https://platoverse.github.io/">
   <meta property="og:image" content="https://platoverse.github.io/icon-512.png">
   <meta property="og:image:alt" content="The Platoverse mark: a pair of brass wing dividers.">
@@ -183,10 +183,9 @@
     <article class="card" aria-labelledby="platonic-search">
       <h2 id="platonic-search">Platonic Search</h2>
       <p>
-        Platonic Search adds search by concept to Zotero. It finds the words you type, and the
-        passages that say the same thing in other words, across the metadata and full text of
-        your library. The same search is available from a command line and an MCP server for
-        scripting and AI assistance.
+        Platonic Search adds search by concept to Zotero — across the full text and metadata of
+        your library. It finds the words you type, and the passages with the same idea in other
+        words and across authors. Also from the command line, or through an MCP server.
       </p>
       <ul class="links" role="list">
         <li><a href="https://github.com/Platoverse/Platonic-Search">Repository on GitHub</a></li>
@@ -207,8 +206,8 @@
         </dd>
         <dt>Hugging Face</dt>
         <dd>
-          Supplies the model files, at a pinned revision, and checks them against a SHA-256
-          fingerprint before use. A setting turns the download off.
+          Supplies the model files at a pinned revision. Platonic Search checks their SHA-256
+          fingerprints before use. A setting turns the download off.
         </dd>
       </dl>
     </section>
